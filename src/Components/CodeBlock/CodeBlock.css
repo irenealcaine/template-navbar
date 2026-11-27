@@ -59,10 +59,9 @@
   .code-block__pre {
     margin: 0;
     padding: 16px;
-    background-color: var(--dark);
-    color: var(--light);
     font-family: "Roboto Mono", monospace;
     font-size: 14px;
+    line-height: 1.6;
     overflow-x: auto;
   }
 }

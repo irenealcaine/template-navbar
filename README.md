@@ -7,6 +7,7 @@ Plantilla de componentes React con Vite, navegación, temas claro/oscuro y color
 - [React 18](https://reactjs.org) + [Vite](https://vitejs.dev)
 - [React Router](https://reactrouter.com) para las rutas
 - [react-icons](https://react-icons.github.io/react-icons) para iconos
+- [prism-react-renderer](https://github.com/FormidableLabs/prism-react-renderer) para el resaltado de sintaxis de `CodeBlock`
 - [Sass](https://sass-lang.com) (CSS con anidamiento y variables)
 - CSS Modules / Variables de tema en `src/Variables.css`
 

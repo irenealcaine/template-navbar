@@ -1,18 +1,25 @@
-import { useContext, useState } from "react";
+import { useContext, useMemo, useState } from "react";
+import { Highlight, themes } from "prism-react-renderer";
 import "./CodeBlock.css";
 import { DarkModeContext } from "../../Context/darkModeContext";
+import { dedent } from "../../Utils/dedent";
 
 const CodeBlock = ({ code, language }) => {
   const { darkMode } = useContext(DarkModeContext);
   const [copied, setCopied] = useState(false);
 
+  const normalizedCode = useMemo(() => dedent(code), [code]);
+
   const handleCopy = async () => {
     try {
-      await navigator.clipboard.writeText(code);
+      await navigator.clipboard.writeText(normalizedCode);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {}
   };
+
+  const theme = darkMode ? themes.vsDark : themes.vsLight;
+  const highlightLanguage = language ?? "markup";
 
   return (
     <div className={`code-block ${darkMode ? "dark" : ""}`}>
@@ -26,9 +33,19 @@ const CodeBlock = ({ code, language }) => {
           {copied ? "Copiado" : "Copiar"}
         </button>
       </div>
-      <pre className="code-block__pre">
-        <code>{code}</code>
-      </pre>
+      <Highlight theme={theme} code={normalizedCode} language={highlightLanguage}>
+        {({ style, tokens, getLineProps, getTokenProps }) => (
+          <pre className="code-block__pre" style={{ ...style }}>
+            {tokens.map((line, i) => (
+              <div key={i} {...getLineProps({ line })}>
+                {line.map((token, key) => (
+                  <span key={key} {...getTokenProps({ token })} />
+                ))}
+              </div>
+            ))}
+          </pre>
+        )}
+      </Highlight>
     </div>
   );
 };

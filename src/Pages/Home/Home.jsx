@@ -114,7 +114,7 @@ const Home = () => {
 
       <Title type="h2">Tabs</Title>
 
-<Tabs
+      <Tabs
         tabs={[
           {
             label: "TAB 1",
@@ -137,7 +137,8 @@ const Home = () => {
 
       <CodeBlock
         language="jsx"
-        code={`const greeting = "Hola mundo";
+        code={
+`const greeting = "Hola mundo";  
 
 const saluda = (nombre) => {
   console.log(\`${"${greeting}"}, \${nombre}!\`);
